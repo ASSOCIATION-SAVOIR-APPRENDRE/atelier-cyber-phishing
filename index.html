@@ -1,37 +1,155 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-	<title>BSOD</title>
-	<link rel="stylesheet" type="text/css" href="style.css">
+<meta charset="UTF-8">
+<title>Confirmer votre commande</title>
+<style>
+  :root {
+    --bg: #f4f4f5;
+    --card: #ffffff;
+    --ink: #1a1a1a;
+    --muted: #6b6b6f;
+    --line: #e4e4e7;
+    --accent: #e60012; /* rouge type console de jeu */
+    --accent-ink: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    padding: 24px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 32px 28px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+
+  h1 {
+    font-size: 22px;
+    line-height: 1.35;
+    margin: 0 0 20px;
+  }
+
+  .product {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 14px;
+    background: var(--bg);
+    border-radius: 10px;
+    margin-bottom: 24px;
+  }
+
+  .product-thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .product-name {
+    font-weight: 600;
+    font-size: 15px;
+    margin: 0 0 2px;
+  }
+
+  .product-price {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .confirm {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .confirm:hover { filter: brightness(1.05); }
+
+  .cancel {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--line);
+  }
+
+  .cancel:hover { background: var(--bg); }
+
+  .note {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 18px;
+  }
+</style>
 </head>
 <body>
-<div id="page">
-	<div id="container">
-		<h1>:(</h1>
-		<h2>Votre ordinateur a rencontré un problème et doit redémarrer. Nous allons redémarrer l'ordinateur pour vous.</h2>
-		<h2>
-		<span id="percentage">0</span>% complete</h2>
-		<div id="details">
-			<div id="qr">
-				<div id="image">
-				<img src="qr-codeBSOD.png" alt="QR Code" />
-				</div>
-			</div>
-			<div id="stopcode">
-				<h4>Pour plus d'informations sur ce problème et sur les solutions possibles, consultez
-				http://www.windows.com/stopcode </h4>
-				<h5>Si vous contactez l'assistance, transmettez-leur ces informations :
-				<br/>Code d'arrêt: E0x000015275</h5>
-			</div>
-		
-		</div>
-		<h2>
-			Pour dépanner l'ordinateur, appelez le numéro suivant au plus vite : 
-			<br/>01 43 91 16 20 (appel non surtaxé)
-		</h2>
-	</div>
-	
-	<script src="script.js"></script>
-</div>
+
+  <div class="card">
+    <p class="eyebrow">Dernière étape</p>
+    <h1>Confirmez-vous l'achat de cette console&nbsp;?</h1>
+
+    <div class="product">
+      <div class="product-thumb"></div>
+      <div>
+        <p class="product-name">Nintendo Switch 2</p>
+        <p class="product-price">469,99 €</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="confirm" id="confirmBtn">Oui, confirmer l'achat</button>
+      <button class="cancel" onclick="window.history.back()">Annuler</button>
+    </div>
+
+    <p class="note">Atelier pédagogique cybersécurité — page factice</p>
+  </div>
+
+<script>
+  document.getElementById('confirmBtn').addEventListener('click', function () {
+    window.location.href = "file:///Z:/cybers%C3%A9curit%C3%A9/BlueScreen.html";
+  });
+</script>
+
 </body>
 </html>
